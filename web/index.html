@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuizApp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-row">
+      <div class="brand">
+        <h1>QuizApp</h1>
+        <p class="tag">Interactive quizzes for learning and practice</p>
+      </div>
+      <div id="top-controls" class="controls">
+        <button class="btn small" id="loginBtn">Login</button>
+        <button class="btn small" id="signupBtn">Sign up</button>
+        <button class="btn small ghost" id="adminBtn" title="Open admin panel">Admin</button>
+        <span id="userDisplay" style="margin-left:10px; color:white; display:none;"></span>
+        <button class="btn small" id="logoutBtn" style="display:none; margin-left:8px">Logout</button>
+        <div class="admin-actions" id="adminActions">
+          <button class="btn" id="createQuizBtn">Create Quiz</button>
+          <button class="btn" id="editTitleBtn">Edit Title</button>
+          <button class="btn" id="deleteQuizBtn">Delete Quiz</button>
+          <button class="btn" id="addQuestionBtn">Add Question</button>
+          <button class="btn" id="removeQuestionBtn">Remove Question</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Welcome modal shown on first visit -->
+  <div id="welcomeModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <h2>Welcome to QuizApp</h2>
+      <p class="muted">Please log in or sign up to save progress. You may continue as guest to browse quizzes.</p>
+      <div class="modal-actions">
+        <button class="btn" id="modalLogin">Login</button>
+        <button class="btn" id="modalSignup">Sign up</button>
+        <button class="btn ghost" id="modalGuest">Continue as guest</button>
+        <button class="btn small ghost" id="modalAdmin">Admin login</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="quizzes card">
+      <h2>Available quizzes</h2>
+      <div style="display:flex; gap:8px; margin-bottom:10px">
+        <button class="btn small" id="btnAttempts">My Attempts</button>
+        <button class="btn small" id="btnLeaderboard">Leaderboard</button>
+      </div>
+      <div id="quizList" class="quiz-list"></div>
+      <div id="attemptsPanel" class="card" style="margin-top:12px; display:none">
+        <h3>Attempts</h3>
+        <div id="attemptsList"></div>
+      </div>
+      <div id="leaderboardPanel" class="card" style="margin-top:12px; display:none">
+        <h3>Leaderboard</h3>
+        <div id="leaderboardList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- quiz modal / view (hidden until open) -->
+  <div id="quizModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" style="max-width:760px; text-align:left">
+      <button id="closeQuiz" class="btn small ghost" style="float:right">Close</button>
+      <h2 id="quiz-title">Quiz</h2>
+      <form id="quiz-form"></form>
+      <div id="result" class="view hidden" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">QuizApp — built for learning</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
