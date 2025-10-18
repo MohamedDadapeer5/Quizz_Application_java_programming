@@ -1,6 +1,9 @@
 # Online Quiz Application (MVP)
 
-Author: Mohamed Daadapeer
+Author: Mohamed Dadapeer
+
+LINK FOR PROJECT SCHREENSHOT
+https://drive.google.com/drive/folders/15bj_5WHHC64dhKgGnqqxqpykBUtlTiwd?usp=sharing
 
 This repository contains a small educational Online Quiz Application written in Java.
 It includes:
@@ -36,63 +39,87 @@ java -cp "target\classes" com.quizapp.GuiApp
 
 Run console apps
 - User (quiz runner):
+
+Language: Java (JDK 21)
+
+Simple description
+
+This is a simple timer-based quiz application. Key features:
+
+- Timer-based quizzes: each quiz enforces a time limit for answers.
+- Users can take quizzes and select answers within the allotted time.
+- Users can view their progress and see a leaderboard.
+- Feedback is available: users can submit feedback on quizzes.
+- Admin functionality:
+	- Admins can log in and add, delete, or edit quizzes.
+	- Admins can view leaderboard and feedback submissions.
+	- Default admin credentials (GUI / admin console):
+		- Username: admin
+		- Password: adminpass
+
+How the project is useful
+
+- Educational: demonstrates a complete small application (GUI + console + lightweight HTTP server).
+- Useful as a starter template for building more advanced quiz platforms (add authentication, persistence, analytics).
+
+Project structure (important files)
+
+- `src/main/java/com/quizapp/` — Java source code (GUI, console apps, core logic, models, server)
+- `data/` — CSV data files used by the app (users, attempts, feedback)
+- `lib/` — optional third-party jars (e.g. SQLite JDBC)
+- `build.ps1` — PowerShell helper to compile and run
+- `run-server.ps1` — helper to start the lightweight HTTP server
+- `run-all.ps1` — convenience script to run common tasks
+- `Dockerfile` — image that can run the server (expects compiled classes)
+
+Commands (PowerShell)
+
+Run these from the project root.
+
+- Build (compile):
+
 ```powershell
-java -cp "target\classes" com.quizapp.App
-```
-- Admin console:
-```powershell
-java -cp "target\classes" com.quizapp.AdminApp
+.\build.ps1 -Action build
 ```
 
-Run the lightweight HTTP server (no Maven required)
+- Run GUI (after build):
+
 ```powershell
-java -cp "target\classes;lib\sqlite-jdbc-3.42.0.0.jar" com.quizapp.backend.simple.SimpleServer
-# Server listens on http://localhost:8081
+.\build.ps1 -Action runGui
 ```
 
-Basic API examples (PowerShell)
-- List quizzes:
+- Run console app (user):
+
 ```powershell
-Invoke-RestMethod -Method Get -Uri "http://localhost:8081/api/quizzes"
-```
-- Get quiz details:
-```powershell
-Invoke-RestMethod -Method Get -Uri "http://localhost:8081/api/quizzes/<quizId>"
-```
-- Submit an attempt (replace <quizId>):
-```powershell
-$body = @{ username = "bob"; answers = @( @(2), @(1) ) } | ConvertTo-Json -Depth 5
-Invoke-RestMethod -Method Post -Uri "http://localhost:8081/api/quizzes/<quizId>/attempts" -Body $body -ContentType 'application/json'
-```
-- Submit feedback:
-```powershell
-$fb = @{ attemptId = "<attemptId>"; quizId = "<quizId>"; quizTitle = "Title"; username = "bob"; message = "Great quiz" } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri "http://localhost:8081/api/feedback" -Body $fb -ContentType 'application/json'
+.\build.ps1 -Action runApp
 ```
 
-Troubleshooting
-- "mvn: The term 'mvn' is not recognized": Install Maven or use the lightweight server (no Maven required).
-- If you see native-access warnings with SQLite on modern JDKs, run the GUI with `--enable-native-access=ALL-UNNAMED` as shown above.
-- If compilation fails due to javac @sources.txt issues in PowerShell, use `build.ps1 -Action build` which writes `sources.txt` safely.
+- Start server (background helper):
 
-Developer notes
-- Source: `src/main/java/com/quizapp/` (GUI, console, core, models).
-- Data files: `data/users.csv`, `data/attempts.csv`, `data/feedback.csv`, optional `data/quiz.db`.
-- Put JDBC jar (if used) in `lib\`.
-- Tests (if present) can be run with Maven: `mvn test`.
+```powershell
+.\run-server.ps1 -Port 8081
+```
 
-Security & limitations
-- Educational MVP only. Do not expose to untrusted networks without hardening.
-- Authentication: local username/password with salted PBKDF2 hashing. Consider HTTPS and better auth for production.
+- Helper wrapper (examples):
+
+```powershell
+.\run-all.ps1 -Action build
+.\run-all.ps1 -Action runGui
+.\run-all.ps1 -Action server -Port 8081
+```
+
+Notes
+
+- To enable SQLite persistence, drop a compatible SQLite JDBC jar (example: `sqlite-jdbc-3.42.0.0.jar`) into the `lib/` folder.
+- This project is intended for learning and should not be exposed to untrusted networks without additional hardening.
 
 License
-- Provided as-is for educational use. No warranty.
 
-Need help?
-- I can:
-	- Replace the lightweight JSON parsing with Jackson/Gson and add validation.
-	- Add a Dockerfile and `docker-compose.yml` to run server + SQLite.
-	- Bundle icons for the GUI eye toggle and improve UI polish.
-Tell me which and I'll implement it next.
+Provided as-is for educational use.
 
-And also Pushed in Docker Container
+
+## License
+
+Provided as-is for educational use; no warranty.
+
+---
